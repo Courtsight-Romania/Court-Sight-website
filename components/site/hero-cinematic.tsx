@@ -386,7 +386,7 @@ export function HeroCinematic() {
             <h2>Totul, la locul lui.</h2>
             <p>Un dosar nou pe numele clientului tău te găsește. Nu îl cauți tu.</p>
             <p style={{ marginTop: 26 }}>
-              <ButtonLink href="#acces">Cere acces</ButtonLink>
+              <ButtonLink href="#acces">Încearcă gratuit</ButtonLink>
             </p>
           </div>
         </div>
@@ -403,7 +403,7 @@ export function HeroCinematic() {
               pe toate, la toate instanțele din țară.
             </p>
             <div className="mt-7">
-              <ButtonLink href="#acces">Cere acces</ButtonLink>
+              <ButtonLink href="#acces">Încearcă gratuit</ButtonLink>
             </div>
           </Container>
         </div>

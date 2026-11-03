@@ -8,8 +8,7 @@ import { APP_URL } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "#functionalitati", label: "Funcționalități" },
-  { href: "#cum-functioneaza", label: "Cum funcționează" },
+  { href: "#functionalitati", label: "Ce facem" },
   { href: "#surse", label: "Surse de date" },
   { href: "#intrebari", label: "Întrebări" },
 ];
@@ -146,7 +145,7 @@ export function Nav({ cinematicHero = false }: NavProps = {}) {
               Intră în cont
             </ButtonLink>
             <ButtonLink href="#acces" className="h-9 px-4 text-sm">
-              Cere acces timpuriu
+              Încearcă gratuit
             </ButtonLink>
           </div>
 
@@ -197,7 +196,7 @@ export function Nav({ cinematicHero = false }: NavProps = {}) {
                 </a>
               ))}
               <ButtonLink href="#acces" onClick={() => setOpen(false)} className="mt-5">
-                Cere acces timpuriu
+                Încearcă gratuit
               </ButtonLink>
               <ButtonLink
                 href={APP_URL}

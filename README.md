@@ -52,12 +52,26 @@ Pagina `/brand` arată marca la toate dimensiunile de folosire și proba de diac
 Server Action în [`app/actions/early-access.ts`](app/actions/early-access.ts), validat cu zod,
 cu un câmp-capcană pentru roboți. Scrie în Supabase prin REST.
 
-Migrarea: [`supabase/migrations/0001_early_access.sql`](supabase/migrations/0001_early_access.sql).
+Migrările: [`0001_early_access.sql`](supabase/migrations/0001_early_access.sql) și
+[`0002_early_access_telefon.sql`](supabase/migrations/0002_early_access_telefon.sql) (telefonul,
+opțional). **Migrarea se rulează pe baza de pe `courtsight-prod` înainte de a publica codul care
+trimite câmpul nou**, altfel PostgREST respinge insertul și formularul dă eroare la toată lumea.
 Tabelul are RLS cu **politică doar de insert** pentru rolul anon — cheia din browser nu poate citi
 înapoi lead-urile.
 
 Fără variabilele de mediu, acțiunea întoarce o eroare prietenoasă și trimite utilizatorul spre
 email. Site-ul e complet funcțional înainte să existe baza de date.
+
+**Alerta pe email.** După fiecare cerere salvată, [`lib/alerta-cerere.ts`](lib/alerta-cerere.ts)
+trimite prin Resend un email cu numele, emailul, telefonul, organizația și interesul; „Reply” răspunde
+direct omului. Pleacă după răspuns (`after()`), deci nu întârzie formularul, iar o eroare la
+Resend nu pierde cererea, doar scrie în jurnalul serviciului. Variabile în `.env.local`:
+
+| Variabilă | Implicit | |
+|---|---|---|
+| `RESEND_API_KEY` | — | aceeași cheie ca aplicația; fără ea, alerta nu pleacă |
+| `ALERTA_CERERI_CATRE` | `contact@courtsight.ro` | destinatari, separați prin virgulă |
+| `EMAIL_EXPEDITOR` | `CourtSight <alerte@courtsight.ro>` | domeniu verificat în Resend |
 
 ## Onestitatea conținutului
 

@@ -41,8 +41,8 @@ export function SolutionTaburi({ file }: { file: Fila[] }) {
     <div>
       <div
         role="tablist"
-        aria-label="Moduri de folosire"
-        className="inline-flex rounded-full border border-hairline bg-paper p-1"
+        aria-label="Ce rezolvă"
+        className="grid grid-cols-2 gap-1 rounded-[1.25rem] border border-hairline bg-paper p-1 sm:inline-flex sm:rounded-full"
       >
         {file.map((f, i) => {
           const selectat = f.id === activ;
@@ -60,7 +60,7 @@ export function SolutionTaburi({ file }: { file: Fila[] }) {
               onClick={() => setActiv(f.id)}
               onKeyDown={(e) => laTasta(e, i)}
               className={cn(
-                "rounded-full px-5 py-2 text-[0.9375rem] font-medium transition-colors",
+                "whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] font-medium transition-colors sm:px-5",
                 selectat
                   ? "bg-verde text-on-ink"
                   : "text-fg-muted hover:text-fg",

@@ -1,36 +1,29 @@
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------
-   Marca CourtSight.
+   Marca CourtSight — logoul real, același ca în aplicație.
 
-   O carte deschisă, cu o lupă coborâtă în cotor, într-un pătrat rotunjit.
-   Cartea e dosarul; lupa e „Sight". Reconstruită vectorial după logoul livrat
-   ca PNG, pe grilă 24×24, ca să rămână curată la orice dimensiune și în tuș
-   unic — originalul e monocrom, deci și marca asta e.
+   O carte deschisă, cu o lupă deasupra cotorului, într-un pătrat rotunjit.
+   Traseele sunt copiate din aplicație (`Court-Sight-dashboard/public/index.html`,
+   `.marca__semn`), care le-a luat din `logo.png` (1024×1024). De aici
+   `viewBox="162 162 700 700"`: decupajul din pânza de 1024 în jurul cadrului.
 
-   Geometria, ca să nu se strice la o retușare:
-     - cadrul stă la 2.0 de margine, cu rază 5.4 și grosime 2.1;
-     - paginile sunt înalte la muchia exterioară (11.1 → 16.8, adică 5.7) și se
-       subțiază spre cotor (15.5 → 17.2, adică 1.7). Ăsta e singurul lucru care
-       le face să arate a carte și nu a fundă: dacă grosimea devine constantă,
-       forma se citește greșit;
-     - coada lupei se oprește la 14.7, adică la 0.8 deasupra vârfului cotorului
-       (15.5). Fără spațiul ăla, coada se lipește de pagini și marca devine o
-       pată.
-
-   Distanțele astea sunt vizibile la 24px și se închid la 16px, unde marca se
-   înlocuiește oricum cu varianta din `app/icon.svg`.
+   Până pe 03.11.2026 site-ul avea o reconstrucție proprie, cu pagini mai
+   subțiri și altă lupă: lângă aplicație arăta ca alt produs. Dacă se schimbă
+   marca, se schimbă întâi în aplicație și apoi se copiază aici, în
+   `app/icon.svg`, în `app/opengraph-image.tsx` și în `public/brand/`.
 --------------------------------------------------------------------------- */
 
-/* Paginile. A doua e prima oglindită în x față de 12. */
-const PAGINA_STANGA =
-  "M6.0 11.1 C9.1 11.4, 11.2 13.4, 12 15.5 L12 17.2 C10.7 15.7, 8.6 16.8, 6.0 16.8 Z";
-const PAGINA_DREAPTA =
-  "M18.0 11.1 C14.9 11.4, 12.8 13.4, 12 15.5 L12 17.2 C13.3 15.7, 15.4 16.8, 18.0 16.8 Z";
-
-/* Lupa, ținută într-un singur loc: apare şi în `app/icon.svg` şi în
-   `app/opengraph-image.tsx`, unde e copiată cu hex în clar. */
-const LUPA = { cx: 12, cy: 9.5, r: 2.45, grosime: 1.5, coada: "M12 11.95 V14.7" };
+export const MARCA = {
+  viewBox: "162 162 700 700",
+  cadru: { x: 194.5, y: 193.5, w: 635, h: 635, rx: 168, grosime: 65 },
+  paginaStanga:
+    "M303 432 C319 415 338 404 360 398 L360 597 C425 590 478 616 512 658 L512 733 C476 670 396 636 303 668 Z",
+  paginaDreapta:
+    "M721 432 C705 415 686 404 664 398 L664 597 C599 590 546 616 512 658 L512 733 C548 670 628 636 721 668 Z",
+  lupa: { cx: 512, cy: 404, r: 91.5, grosime: 43 },
+  coada: { x: 489, y: 505, w: 46, h: 93, rx: 23 },
+} as const;
 
 type Accent = "verde" | "lime" | "current";
 
@@ -39,6 +32,40 @@ const ACCENT: Record<Accent, string> = {
   lime: "var(--color-lime)",
   current: "currentColor",
 };
+
+function Semn({
+  tus,
+  accent,
+  fundal,
+  withFrame = true,
+}: {
+  tus: string;
+  accent: string;
+  fundal?: string;
+  withFrame?: boolean;
+}) {
+  const { cadru, lupa, coada } = MARCA;
+  return (
+    <>
+      {withFrame && (
+        <rect
+          x={cadru.x}
+          y={cadru.y}
+          width={cadru.w}
+          height={cadru.h}
+          rx={cadru.rx}
+          fill={fundal ?? "none"}
+          stroke={tus}
+          strokeWidth={cadru.grosime}
+        />
+      )}
+      <path d={MARCA.paginaStanga} fill={tus} />
+      <path d={MARCA.paginaDreapta} fill={tus} />
+      <circle cx={lupa.cx} cy={lupa.cy} r={lupa.r} fill="none" stroke={accent} strokeWidth={lupa.grosime} />
+      <rect x={coada.x} y={coada.y} width={coada.w} height={coada.h} rx={coada.rx} fill={accent} />
+    </>
+  );
+}
 
 export function Mark({
   className,
@@ -51,50 +78,21 @@ export function Mark({
 }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox={MARCA.viewBox}
       fill="none"
       aria-hidden="true"
       className={cn("shrink-0", className)}
       {...props}
     >
-      {withFrame && (
-        <rect
-          x="2"
-          y="2"
-          width="20"
-          height="20"
-          rx="5.4"
-          stroke="currentColor"
-          strokeWidth="2.1"
-        />
-      )}
-
-      {/* Cartea */}
-      <path d={PAGINA_STANGA} fill="currentColor" />
-      <path d={PAGINA_DREAPTA} fill="currentColor" />
-
-      {/* Lupa */}
-      <circle
-        cx={LUPA.cx}
-        cy={LUPA.cy}
-        r={LUPA.r}
-        stroke={ACCENT[accent]}
-        strokeWidth={LUPA.grosime}
-      />
-      <path
-        d={LUPA.coada}
-        stroke={ACCENT[accent]}
-        strokeWidth={LUPA.grosime}
-        strokeLinecap="round"
-      />
+      <Semn tus="currentColor" accent={ACCENT[accent]} withFrame={withFrame} />
     </svg>
   );
 }
 
 /**
- * Marca pe placă de cerneală — avatar social, app icon, favicon peste 32px.
- * Cadrul se pierde sub 32px; pentru 16px există varianta din `app/icon.svg`,
- * desenată separat.
+ * Marca pe placă de cerneală — avatar social, app icon.
+ * Pentru tabul browserului există `app/icon.svg`: cadrul plin cu alb, ca în
+ * aplicație, fiindcă verdele pe transparent dispare pe tabul întunecat.
  */
 export function MarkTile({
   className,
@@ -103,42 +101,14 @@ export function MarkTile({
 }: React.ComponentProps<"svg"> & { withFrame?: boolean }) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="112 112 800 800"
       fill="none"
       aria-hidden="true"
       className={cn("shrink-0", className)}
       {...props}
     >
-      <rect width="32" height="32" rx="7" fill="var(--color-ink)" />
-      {/* Marca de 24 aşezată în placa de 32: mutată cu 4 şi lăsată la scara 1. */}
-      <g transform="translate(4 4)">
-        {withFrame && (
-          <rect
-            x="2"
-            y="2"
-            width="20"
-            height="20"
-            rx="5.4"
-            stroke="var(--color-on-ink-faint)"
-            strokeWidth="2.1"
-          />
-        )}
-        <path d={PAGINA_STANGA} fill="var(--color-on-ink)" />
-        <path d={PAGINA_DREAPTA} fill="var(--color-on-ink)" />
-        <circle
-          cx={LUPA.cx}
-          cy={LUPA.cy}
-          r={LUPA.r}
-          stroke="var(--color-lime)"
-          strokeWidth={LUPA.grosime}
-        />
-        <path
-          d={LUPA.coada}
-          stroke="var(--color-lime)"
-          strokeWidth={LUPA.grosime}
-          strokeLinecap="round"
-        />
-      </g>
+      <rect x="112" y="112" width="800" height="800" rx="176" fill="var(--color-ink)" />
+      <Semn tus="var(--color-on-ink)" accent="var(--color-lime)" withFrame={withFrame} />
     </svg>
   );
 }

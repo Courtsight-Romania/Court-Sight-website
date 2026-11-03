@@ -12,10 +12,11 @@ import { cn } from "@/lib/utils";
 const INITIAL: FormState = { ok: false };
 
 const INTERESE = [
-  "Căutare și verificare",
+  "Urmărirea dosarelor și a termenelor",
   "Alerte pe clienții mei",
-  "Due diligence pe contrapartidă",
-  "Jurisprudență",
+  "Căutare și verificare",
+  "Verificarea firmelor",
+  "Organizarea cabinetului",
   "Altceva",
 ];
 
@@ -67,17 +68,16 @@ export function EarlyAccess() {
           <div>
             <p className="eyebrow flex items-center gap-2.5 text-on-ink-faint">
               <span aria-hidden className="h-px w-6 bg-current opacity-50" />
-              Acces timpuriu
+              Probă gratuită
             </p>
             <h2 className="mt-5 text-[clamp(1.875rem,3.4vw,2.75rem)]">
-              Pilotul pornește cu un număr mic de case de avocatură.
+              Încearcă CourtSight 14 zile, gratuit.
             </h2>
             {/* Intensitate aproape plină, nu tonul „muted": peste video, gri-ul
                 obișnuit pică sub pragul de contrast în cadrele luminoase. */}
             <p className="mt-5 text-lg leading-relaxed text-on-ink/85 text-pretty">
-              Căutăm avocați dispuși să folosească produsul devreme și să ne spună ce nu merge.
-              În schimb: acces gratuit pe durata pilotului și influență directă asupra a ceea ce
-              construim mai întâi.
+              Fără card și fără obligații. Ne lași datele, te contactăm și îți deschidem contul cu
+              toate funcțiile planului Pro. Dosarele le aduci din Excel din prima zi.
             </p>
 
             <dl className="mt-10 space-y-px overflow-hidden rounded-card border border-hairline-ink">
@@ -116,7 +116,7 @@ export function EarlyAccess() {
                 </p>
                 <p className="mt-5 text-xl leading-snug">Mulțumim. Te căutăm noi.</p>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-on-ink-muted">
-                  Te contactăm când deschidem locuri în pilot. Dacă între timp vrei să vorbim mai
+                  Te contactăm ca să-ți deschidem contul de probă. Dacă vrei să vorbim mai
                   repede, scrie-ne direct la{" "}
                   <a
                     href={`mailto:${CONTACT.email}`}
@@ -163,6 +163,23 @@ export function EarlyAccess() {
                 </div>
 
                 <div>
+                  <Label htmlFor={f("telefon")}>
+                    Telefon <span className="text-on-ink-faint">(opțional, ca să te putem suna)</span>
+                  </Label>
+                  <input
+                    id={f("telefon")}
+                    name="telefon"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="07xx xxx xxx"
+                    className={field}
+                    aria-invalid={!!state.errors?.telefon}
+                  />
+                  <Error>{state.errors?.telefon}</Error>
+                </div>
+
+                <div>
                   <Label htmlFor={f("org")}>
                     Casă de avocatură sau organizație{" "}
                     <span className="text-on-ink-faint">(opțional)</span>
@@ -206,7 +223,7 @@ export function EarlyAccess() {
                     htmlFor={f("consim")}
                     className="text-[0.8125rem] leading-relaxed text-on-ink-muted"
                   >
-                    Solicit să fiu contactat pentru accesul la pilotul CourtSight. Datele mele
+                    Solicit să fiu contactat pentru o probă CourtSight. Datele mele
                     sunt folosite numai pentru această cerere, cum descrie{" "}
                     <Link
                       href="/confidentialitate"
@@ -220,7 +237,7 @@ export function EarlyAccess() {
                 <Error>{state.errors?.consimtamant}</Error>
 
                 <Button type="submit" disabled={pending} className="w-full">
-                  {pending ? "Se trimite…" : "Trimite cererea"}
+                  {pending ? "Se trimite…" : "Vreau proba gratuită"}
                 </Button>
               </form>
             )}

@@ -24,7 +24,7 @@ export const CONFIDENTIALITATE_RO: LegalDoc = {
       id: "date",
       title: "Ce date prelucrăm și de unde provin",
       blocks: [
-        "**Cererea de acces timpuriu:** numele, emailul, organizația, aria de interes, mesajul, data cererii și dovada opțiunilor exprimate. Vă rugăm să nu includeți date despre dosare în mesajul inițial.",
+        "**Cererea din formularul de pe site:** numele, emailul, telefonul (opțional), organizația, aria de interes, mesajul, data cererii și dovada opțiunilor exprimate. Vă rugăm să nu includeți date despre dosare în mesajul inițial.",
         "**Contul:** date de identificare profesională, date de contact, rolul în organizație, autentificări, preferințe și informațiile necesare contractării și facturării.",
         "**Securitate și funcționare:** adresa IP, data și ora, identificatori de sesiune, informații limitate despre browser, acțiuni în cont și erori. Nu păstrăm documentele sau conținutul integral al căutărilor în jurnalele tehnice.",
         "**Suport:** datele pe care ni le trimiteți și evidența intervenției.",

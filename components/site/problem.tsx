@@ -2,29 +2,31 @@ import { Container, Section, SectionHeader } from "@/components/site/ui/primitiv
 import { ShaderFundal } from "@/components/site/shader-fundal";
 import { VarianteVii } from "@/components/site/variante-vii";
 
-/* Trei fapte structurale, nu trei procente inventate.
+/* Trei fapte structurale, nu trei procente inventate. Ordinea urmează
+   durerea avocatului (vezi Personas din wiki): întâi urmărirea dosarelor pe
+   care le are deja, apoi dosarele noi, apoi felul în care e scris numele.
    Fiecare e verificabil direct în portalul instanțelor sau în documentația
    serviciului public — nu avem nevoie de statistici de piață ca să arătăm
    că problema e reală. */
 
 const FACTS = [
   {
+    figure: "0",
+    unit: "notificări de la portal",
+    title: "Nimeni nu te anunță când se mută un termen",
+    body: "Portalul instanțelor arată un dosar când îl ceri. Nu ține o listă cu dosarele tale și nu te anunță când apare un termen nou, o amânare sau o soluție. Afli doar dacă verifici — dosar cu dosar, în fiecare zi.",
+  },
+  {
     figure: "~250",
     unit: "de instanțe",
-    title: "Nu există o căutare națională după nume",
-    body: "Portalul oficial te pune să alegi instanța înainte de a căuta. Ca să afli dacă un client are litigii undeva în țară, ar trebui să repeți căutarea instanță cu instanță.",
+    title: "Un dosar nou poate apărea oriunde în țară",
+    body: "Căutarea după nume pe portal te pune să alegi întâi instanța. Ca să afli dacă un client a fost dat în judecată, ar trebui să repeți căutarea instanță cu instanță.",
   },
   {
     figure: "Ș",
     unitRaw: "≠ Ş",
     title: "Același client, scris în cinci feluri",
     body: "Diacritice corecte și vechi, cu virgulă sau cu cedilă, forme juridice scrise oricum. Pentru o căutare care compară șiruri de caractere, sunt persoane diferite.",
-  },
-  {
-    figure: "1000",
-    unit: "de rezultate",
-    title: "Peste plafon, restul se taie tăcut",
-    body: "Serviciul public întoarce cel mult o mie de înregistrări per interogare. Nu primești niciun avertisment că a fost trunchiat — și nu ai cum să afli ce n-ai văzut.",
   },
 ];
 
@@ -39,8 +41,8 @@ export function Problem() {
         <SectionHeader
           tone="ink"
           eyebrow="Problema"
-          title="Informația e publică. Găsirea ei nu e."
-          lead="Dosarele de pe rolul instanțelor sunt deschise oricui. Dificultatea nu e accesul, ci faptul că portalul e construit pentru a verifica un dosar pe care îl cunoști deja, nu pentru a descoperi unul despre care nu știi nimic."
+          title="Dosarele sunt publice. Urmărirea lor e de mână."
+          lead="Pentru un cabinet cu zeci de dosare în mai multe orașe, asta înseamnă verificări pe portal în fiecare zi, un Excel ținut la zi și riscul ca un termen mutat sau o soluție să treacă neobservate. Iar un dosar nou pe numele unui client nu-l găsești decât dacă știi unde să-l cauți."
         />
 
         <ul className="mt-14 grid gap-px overflow-hidden rounded-card border border-hairline-ink bg-hairline-ink md:grid-cols-3">

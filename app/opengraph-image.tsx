@@ -4,23 +4,25 @@ import { join } from "node:path";
 
 /* Imaginea de previzualizare la share (WhatsApp, LinkedIn, Slack).
    Generată din cod, nu cu un model de imagini: textul iese perfect crisp și
-   rămâne editabil. Fonturile sunt încărcate în două subseturi — `latin` pentru
-   literele de bază, `latin-ext` pentru ăâîșț — altfel diacriticele cad pe un
-   fallback și se vede. */
+   rămâne editabil. Fonturile acoperă și `latin-ext` (ăâîșț), unite într-un
+   singur fișier per familie — vezi mai jos de ce. */
 
 export const alt =
-  "CourtSight — căutare și monitorizare a dosarelor din instanțele României";
+  "CourtSight — urmărirea dosarelor și termenelor din instanțele României";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const font = (name: string) => readFile(join(process.cwd(), "assets", name));
 
 export default async function Image() {
-  const [serifLatin, serifExt, monoLatin, monoExt] = await Promise.all([
-    font("Newsreader-SemiBold-latin.ttf"),
-    font("Newsreader-SemiBold-latinext.ttf"),
-    font("GeistMono-Regular-latin.ttf"),
-    font("GeistMono-Regular-latinext.ttf"),
+  /* Câte UN fișier per familie, cu `latin` și `latin-ext` unite (fontTools
+     merge, 03.11.2026). Cu două fișiere separate, un cuvânt care amesteca
+     litere din ambele („Află”, „mișcat”) făcea generatorul să ceară un font
+     de rezervă de pe internet, iar build-ul pica cu „Unsupported OpenType
+     signature”. */
+  const [serif, mono] = await Promise.all([
+    font("Newsreader-SemiBold-ro.ttf"),
+    font("GeistMono-Regular-ro.ttf"),
   ]);
 
   return new ImageResponse(
@@ -39,20 +41,20 @@ export default async function Image() {
       >
         {/* marca + wordmark */}
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          {/* Aceeași geometrie ca `components/site/logo.tsx`, cu hex în clar:
+          {/* Logoul real, aceeași geometrie ca `components/site/logo.tsx`, cu hex în clar:
               generatorul de OG rulează pe Edge și nu vede variabilele CSS. */}
-          <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
-            <rect x="2" y="2" width="20" height="20" rx="5.4" stroke="#f4f6f3" strokeWidth="2.1" />
+          <svg width="52" height="52" viewBox="162 162 700 700" fill="none">
+            <rect x="194.5" y="193.5" width="635" height="635" rx="168" stroke="#f4f6f3" strokeWidth="65" />
             <path
-              d="M6.0 11.1 C9.1 11.4, 11.2 13.4, 12 15.5 L12 17.2 C10.7 15.7, 8.6 16.8, 6.0 16.8 Z"
+              d="M303 432 C319 415 338 404 360 398 L360 597 C425 590 478 616 512 658 L512 733 C476 670 396 636 303 668 Z"
               fill="#f4f6f3"
             />
             <path
-              d="M18.0 11.1 C14.9 11.4, 12.8 13.4, 12 15.5 L12 17.2 C13.3 15.7, 15.4 16.8, 18.0 16.8 Z"
+              d="M721 432 C705 415 686 404 664 398 L664 597 C599 590 546 616 512 658 L512 733 C548 670 628 636 721 668 Z"
               fill="#f4f6f3"
             />
-            <circle cx="12" cy="9.5" r="2.45" stroke="#d8f2aa" strokeWidth="1.5" />
-            <path d="M12 11.95 V14.7" stroke="#d8f2aa" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="512" cy="404" r="91.5" stroke="#d8f2aa" strokeWidth="43" />
+            <rect x="489" y="505" width="46" height="93" rx="23" fill="#d8f2aa" />
           </svg>
           <span style={{ fontSize: 34, color: "#f4f6f3", letterSpacing: "-0.02em" }}>
             CourtSight
@@ -70,7 +72,7 @@ export default async function Image() {
               maxWidth: 940,
             }}
           >
-            Află că un client a fost dat în judecată. Uneori înainte de citație.
+            Știi în fiecare dimineață ce s-a mișcat în dosarele tale.
           </div>
           <div
             style={{
@@ -82,7 +84,7 @@ export default async function Image() {
               letterSpacing: "-0.01em",
             }}
           >
-            Căutare și monitorizare a dosarelor din instanțele României
+            Urmărirea dosarelor și termenelor din instanțele României
           </div>
         </div>
 
@@ -109,10 +111,8 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Newsreader", data: serifLatin, weight: 600, style: "normal" },
-        { name: "Newsreader", data: serifExt, weight: 600, style: "normal" },
-        { name: "GeistMono", data: monoLatin, weight: 400, style: "normal" },
-        { name: "GeistMono", data: monoExt, weight: 400, style: "normal" },
+        { name: "Newsreader", data: serif, weight: 600, style: "normal" },
+        { name: "GeistMono", data: mono, weight: 400, style: "normal" },
       ],
     },
   );

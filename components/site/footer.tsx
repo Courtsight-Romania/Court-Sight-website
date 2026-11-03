@@ -9,8 +9,7 @@ const COLUMNS = [
   {
     title: "Produs",
     links: [
-      { href: "#functionalitati", label: "Funcționalități" },
-      { href: "#cum-functioneaza", label: "Cum funcționează" },
+      { href: "#functionalitati", label: "Ce facem" },
       { href: "#surse", label: "Surse de date" },
       { href: "#intrebari", label: "Întrebări frecvente" },
       { href: APP_URL, label: "Intră în cont" },
@@ -38,11 +37,11 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-on-ink-muted">
-              Căutare și monitorizare a dosarelor aflate pe rolul instanțelor din România, pe date
+              Urmărirea dosarelor, a termenelor și a firmelor din instanțele României, pe date
               publice oficiale.
             </p>
             <p className="mt-5 text-sm text-on-ink-faint">
-              Produs în dezvoltare. Nu constituie consultanță juridică.
+              Nu constituie consultanță juridică.
             </p>
           </div>
 

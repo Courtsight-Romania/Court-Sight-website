@@ -1,8 +1,10 @@
 "use server";
 
+import { after } from "next/server";
 import { z } from "zod";
+import { trimiteAlertaCerere } from "@/lib/alerta-cerere";
 
-/* Server Action pentru formularul de acces timpuriu.
+/* Server Action pentru formularul de cerere de probă (fost „acces timpuriu”).
  *
  * Scrie direct în Supabase prin REST, cu cheia publishable. Nu folosim SDK-ul:
  * pentru un singur insert ar fi 40 KB de dependință pentru un fetch.
@@ -18,6 +20,17 @@ import { z } from "zod";
 const Schema = z.object({
   nume: z.string().trim().min(2, "Scrie numele tău.").max(120),
   email: z.string().trim().toLowerCase().email("Adresa de email nu pare validă.").max(180),
+  /* Opțional. Acceptăm orice scriere obișnuită (+40, spații, puncte,
+     liniuțe, paranteze), dar cerem cel puțin 9 cifre: mai puțin nu e un
+     număr la care să putem suna. */
+  telefon: z
+    .string()
+    .trim()
+    .max(40)
+    .refine((v) => v === "" || (/^[+\d\s().\-/]+$/.test(v) && v.replace(/\D/g, "").length >= 9), {
+      message: "Numărul de telefon nu pare complet.",
+    })
+    .optional(),
   organizatie: z.string().trim().max(160).optional().or(z.literal("")),
   interes: z.string().trim().max(60).optional().or(z.literal("")),
   consimtamant: z.literal("on", {
@@ -83,6 +96,7 @@ export async function submitEarlyAccess(
       body: JSON.stringify({
         nume: parsed.data.nume,
         email: parsed.data.email,
+        telefon: parsed.data.telefon || null,
         organizatie: parsed.data.organizatie || null,
         interes: parsed.data.interes || null,
         sursa: "site",
@@ -97,6 +111,17 @@ export async function submitEarlyAccess(
         message: "Ceva n-a mers la trimitere. Încearcă din nou sau scrie-ne pe email.",
       };
     }
+
+    // Emailul către noi pleacă după răspuns: omul nu așteaptă după Resend,
+    // iar o eroare acolo nu-i strică cererea, care e deja salvată.
+    const cerere = {
+      nume: parsed.data.nume,
+      email: parsed.data.email,
+      telefon: parsed.data.telefon || null,
+      organizatie: parsed.data.organizatie || null,
+      interes: parsed.data.interes || null,
+    };
+    after(() => trimiteAlertaCerere(cerere));
 
     return { ok: true };
   } catch (error) {

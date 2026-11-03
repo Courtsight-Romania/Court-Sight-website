@@ -30,28 +30,29 @@ export function Hero() {
                 aria-hidden
                 className="size-1.5 rounded-full bg-lime motion-safe:animate-[cs-pulse-dot_2.4s_ease-in-out_infinite]"
               />
-              În dezvoltare · pilot cu case de avocatură
+              În folosință la case de avocatură · probă gratuită 14 zile
             </p>
 
             {/* Minimul e 2.125rem, nu 2.5rem: pe 375px titlul are patru rânduri,
                 iar la 40px ocupa jumătate din primul ecran. */}
             <h1 className="mt-7 text-[clamp(2.125rem,4.5vw,3.25rem)] leading-[1.12]">
-              Află că un client a fost dat în judecată.
+              Știi în fiecare dimineață ce <span className="whitespace-nowrap">s-a mișcat</span> în dosarele tale.
               <span className="mt-1 block font-normal text-on-ink-muted">
-                Uneori înainte de citație.
+                Fără să le verifici pe portal unul câte unul.
               </span>
             </h1>
 
             <p className="mt-6 text-lg leading-relaxed text-on-ink-muted text-pretty">
-              Motor de căutare și monitorizare peste dosarele aflate pe rolul instanțelor din
-              România. Scrii un nume și cauți dintr-o dată în toate instanțele din țară — cu
-              toleranță la felul în care e scris. Aceeași căutare, lăsată pornită, devine sistem de alertă.
+              CourtSight urmărește zilnic dosarele cabinetului în toate instanțele din țară: termen
+              nou, mutat sau anulat, soluție, cale de atac. Dimineața primești agenda zilei și ce
+              s-a schimbat, termenele intră în calendar, iar când un client apare într-un dosar
+              nou, afli și asta.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink href="#acces">Cere acces timpuriu</ButtonLink>
-              <ButtonLink href="#cum-functioneaza" variant="outlineInk">
-                Vezi cum funcționează
+              <ButtonLink href="#acces">Încearcă 14 zile gratuit</ButtonLink>
+              <ButtonLink href="#functionalitati" variant="outlineInk">
+                Vezi ce facem
               </ButtonLink>
             </div>
 

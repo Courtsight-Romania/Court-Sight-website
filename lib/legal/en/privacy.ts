@@ -24,7 +24,7 @@ export const PRIVACY_EN: LegalDoc = {
       id: "date",
       title: "What data we process and where it comes from",
       blocks: [
-        "**Early-access requests:** name, email, organisation, area of interest, message, date of the request and a record of the choices made. Please do not include case details in the first message.",
+        "**Requests sent through the website form:** name, email, phone number (optional), organisation, area of interest, message, date of the request and a record of the choices made. Please do not include case details in the first message.",
         "**Accounts:** professional identification, contact details, role in the organisation, sign-ins, preferences and the information needed for contracting and invoicing.",
         "**Security and operation:** IP address, date and time, session identifiers, limited browser information, account actions and errors. We do not keep documents or full search contents in technical logs.",
         "**Support:** the data you send us and a record of the intervention.",

@@ -27,11 +27,11 @@ export const FAQ = [
     a: "Da, opțional. Din Setări îți conectezi contul Google, iar CourtSight creează calendare separate — câte unul pentru fiecare avocat din cabinet — și scrie în ele termenele dosarelor urmărite. Cerem acces numai la calendarele create de noi: nu vedem și nu modificăm restul agendei tale. Poți deconecta oricând, iar calendarele create de noi se șterg. Detaliile sunt în politica de confidențialitate, la secțiunea despre datele din contul Google. Pentru Apple Calendar sau Outlook există abonament ICS.",
   },
   {
-    q: "Când este disponibil?",
-    a: "Produsul e în dezvoltare. Pornim cu un pilot cu un număr limitat de case de avocatură, pentru că vrem să construim pe utilizare reală, nu pe presupuneri. Dacă lași o adresă în formularul de acces timpuriu, te anunțăm când deschidem locuri.",
+    q: "Pot să-l încerc?",
+    a: "Da. CourtSight e deja folosit de case de avocatură. Îți deschidem o probă gratuită de 14 zile, fără card, cu toate funcțiile planului Pro. Lasă-ne datele în formular și te contactăm ca să-ți facem contul; dosarele le poți importa din Excel din prima zi.",
   },
   {
     q: "Cât costă?",
-    a: "Prețul nu e stabilit încă și îl vom construi împreună cu participanții la pilot, în funcție de ce se dovedește că folosesc efectiv. Pilotul e gratuit. Preferăm asta în locul unui preț ales din birou, pe care l-am schimba oricum după primele trei luni.",
+    a: "Avem mai multe planuri, după câte dosare urmărește cabinetul și de ce funcții are nevoie. Îți spunem prețul potrivit când vorbim; până atunci, ai 14 zile de probă gratuită, fără card și fără obligații.",
   },
 ] as const;

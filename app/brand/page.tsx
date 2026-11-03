@@ -104,7 +104,7 @@ export default function BrandPage() {
       <div className="mt-4 space-y-7 rounded-card border border-hairline bg-paper-2 p-8">
         <p className="font-display text-6xl font-semibold tracking-[-0.03em]">ăâîșț ĂÂÎȘȚ</p>
         <p className="font-display text-3xl leading-tight font-semibold tracking-[-0.025em]">
-          Află că un client a fost dat în judecată. Uneori înainte de citație.
+          Știi în fiecare dimineață ce s-a mișcat în dosarele tale.
         </p>
         <p className="text-lg leading-relaxed text-fg-muted">
           Ședință, întâmpinare, pârât, reclamant, hotărâre, județ, cale de atac, ÎNALTA CURTE DE

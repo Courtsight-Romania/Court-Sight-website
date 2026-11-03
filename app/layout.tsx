@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Newsreader } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
-import { SITE_URL } from "@/lib/contact";
+import { CONTACT, SITE_URL } from "@/lib/contact";
 import { FAQ } from "@/lib/faq";
 import "./globals.css";
 
@@ -21,9 +21,9 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const TITLE = "CourtSight — căutare și monitorizare a dosarelor din instanțele României";
+const TITLE = "CourtSight — urmărirea dosarelor și termenelor din instanțele României";
 const DESCRIPTION =
-  "Scrii un nume și cauți dintr-o dată în toate instanțele din țară. Monitorizare automată a dosarelor aflate pe rolul instanțelor din România, pe date publice oficiale.";
+  "Dosarele cabinetului urmărite zilnic în toate instanțele din țară: termene noi, mutate sau anulate, soluții, agenda de dimineață, calendar. Plus căutare națională după nume, fișa firmei cu insolvența și executările, dosare similare și legislație la zi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,6 +64,16 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      /* Logoul din rezultatele Google: pătrat, peste 112px, pe fundal alb.
+         Iconița din tab o ia Google din `app/icon.svg` / `favicon.ico`. */
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organizatie`,
+      name: "CourtSight",
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/logo-512.png`,
+      email: CONTACT.email,
+    },
+    {
       "@type": "SoftwareApplication",
       name: "CourtSight",
       applicationCategory: "BusinessApplication",
@@ -72,6 +82,7 @@ const jsonLd = {
       url: SITE_URL,
       inLanguage: "ro-RO",
       audience: { "@type": "Audience", audienceType: "Case de avocatură, departamente juridice" },
+      publisher: { "@id": `${SITE_URL}/#organizatie` },
     },
     {
       "@type": "FAQPage",
