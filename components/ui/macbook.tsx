@@ -38,12 +38,14 @@ import {
 
 const LATIME = 512;
 
-/* 364px, NU cele 320px ale unui ecran 16:10. Captura e 1343×940, adică raport
-   1.43; la 492px lățime interioară îi trebuie 344px înălțime, plus 20px de
-   ramă. Cu ecranul croit pe raportul pozei, poza îl umple complet — fără benzi
-   și fără să tăiem din captură. Dacă înlocuiești captura cu una la alt raport,
-   schimbă și valoarea asta. */
-const CAPAC = 364;
+/* Înălțimea capacului se croiește pe raportul a ceea ce stă pe ecran: 492px
+   lățime interioară, plus 20px de ramă. Captura veche e 1343×940 (raport 1.43,
+   adică 364px); videoul de prezentare e 16:9 (297px). Cu ecranul croit pe
+   raportul conținutului, acesta îl umple complet — fără benzi și fără să
+   tăiem din el. */
+const INTERIOR = 492;
+const RAMA = 20;
+const RAPORT_CAPTURA = 1343 / 940;
 const BALAMA = 8;
 const BAZA = 336;
 
@@ -56,19 +58,24 @@ const BAZA = 336;
    „arată bine", pe o pagină de prezentare câștigă al doilea. */
 const UNGHI_CAPAC = 10;
 
-/* Ecranul înclinat se scurtează puțin pe verticală; restul rămâne cât e. */
-const CAPAC_PROIECTAT = Math.round(
-  CAPAC * Math.cos((UNGHI_CAPAC * Math.PI) / 180),
-);
-const INALTIME = CAPAC_PROIECTAT + BALAMA + BAZA;
-
 export function Macbook({
   src,
+  raport = RAPORT_CAPTURA,
+  children,
   className,
 }: {
   src?: string;
+  /** Lățime / înălțime pentru conținutul ecranului. */
+  raport?: number;
+  /** Conținut propriu pe ecran (de ex. video), în locul capturii `src`. */
+  children?: React.ReactNode;
   className?: string;
 }) {
+  const CAPAC = Math.round(INTERIOR / raport) + RAMA;
+  /* Ecranul înclinat se scurtează puțin pe verticală; restul rămâne cât e. */
+  const CAPAC_PROIECTAT = Math.round(CAPAC * Math.cos((UNGHI_CAPAC * Math.PI) / 180));
+  const INALTIME = CAPAC_PROIECTAT + BALAMA + BAZA;
+
   const cutieRef = useRef<HTMLDivElement>(null);
   const [scara, setScara] = useState(1);
 
@@ -123,14 +130,15 @@ export function Macbook({
             {/* Capacul cu ecranul. Se lasă pe spate din balama — singura piesă
                 înclinată din tot desenul. */}
             <div
-              className="absolute left-0 top-0 h-[22.75rem] w-[32rem] rounded-2xl border border-white/10 bg-[#010101] p-2.5 shadow-2xl"
+              className="absolute left-0 top-0 w-[32rem] rounded-2xl border border-white/10 bg-[#010101] p-2.5 shadow-2xl"
               style={{
+                height: CAPAC,
                 transformOrigin: "bottom center",
                 transform: `rotateX(${UNGHI_CAPAC}deg)`,
               }}
             >
               <div className="relative h-full w-full overflow-hidden rounded-xl border border-white/5 bg-[#080d09]">
-                <ScreenContent src={src} />
+                {children ?? <ScreenContent src={src} />}
                 {/* Reflexie subtilă de sticlă peste ecran */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/[0.03] via-transparent to-white/[0.05]" />
               </div>

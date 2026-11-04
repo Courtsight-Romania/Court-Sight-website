@@ -1,4 +1,5 @@
 import { Macbook } from "@/components/ui/macbook";
+import { ButonVideo, VideoLaptop } from "@/components/site/video-prezentare";
 import { ShaderFundal } from "@/components/site/shader-fundal";
 import { ButtonLink } from "@/components/site/ui/button";
 import { Container, Section } from "@/components/site/ui/primitives";
@@ -51,9 +52,7 @@ export function Hero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <ButtonLink href="#acces">Încearcă 14 zile gratuit</ButtonLink>
-              <ButtonLink href="#functionalitati" variant="outlineInk">
-                Vezi ce facem
-              </ButtonLink>
+              <ButonVideo />
             </div>
 
             <p className="mt-6 text-sm text-on-ink-faint">
@@ -61,7 +60,10 @@ export function Hero() {
             </p>
           </div>
 
-          <Macbook src="/img/platform-preview.png" />
+          {/* Pe ecran, videoul de prezentare în locul capturii statice (04.11.2026). */}
+          <Macbook raport={16 / 9}>
+            <VideoLaptop />
+          </Macbook>
         </div>
       </Container>
     </Section>
