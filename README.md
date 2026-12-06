@@ -15,7 +15,7 @@ npm run build   # verificare completă, inclusiv TypeScript
 |---|---|---|
 | Telefon și email reale | [`lib/contact.ts`](lib/contact.ts) | Acum sunt valori de umplutură |
 | Domeniul final | `SITE_URL` din [`lib/contact.ts`](lib/contact.ts) | Intră în canonical, OG și sitemap |
-| Conexiunea Supabase | `.env.local` după [`.env.example`](.env.example) | Fără ea, formularul trimite la contactul direct |
+| Fișierul cererilor | `CERERI_FISIER` în `.env.local` | Fără el, cererile ajung doar pe email (alerta Resend) |
 | Adresa aplicației | `NEXT_PUBLIC_URL_APP` în `.env.local` (implicit `https://app.courtsight.ro`) | Unde duce butonul „Intră în cont" din bară, din meniul de telefon și din subsol. **Se citește la BUILD, nu la pornire** — Next.js inlinează variabilele `NEXT_PUBLIC_*` în bundle, deci după ce o schimbi trebuie `npm run build` din nou, nu doar restart |
 | Textele legale | `app/termeni`, `app/confidentialitate`, `app/gdpr` | Sunt schițe. Trebuie redactate de un avocat |
 | Ștergerea paginii `/brand` | [`app/brand`](app/brand) | Pagină internă de verificare a identității |
@@ -60,19 +60,22 @@ Pagina `/brand` arată marca la toate dimensiunile de folosire și proba de diac
 ## Formularul de acces timpuriu
 
 Server Action în [`app/actions/early-access.ts`](app/actions/early-access.ts), validat cu zod,
-cu un câmp-capcană pentru roboți. Scrie în Supabase prin REST.
+cu un câmp-capcană pentru roboți. **Cererile se scriu într-un fișier pe server**
+([`lib/cereri.ts`](lib/cereri.ts)): un rând JSON pe cerere (id, momentul primirii, momentul bifării
+consimțământului — dovada GDPR — și câmpurile), adăugat la final, cu drepturi `0600`. Drumul vine din
+`CERERI_FISIER` în `.env.local`; pe `courtsight-prod` e `/var/lib/courtsight-site/cereri.jsonl`, într-un
+dosar al contului `courtsight` (`install -d -o courtsight -g courtsight -m 700 /var/lib/courtsight-site`).
+Dosarul e în afara folderului site-ului, ca să nu se mute la deploy. Le citești cu
+`sudo cat /var/lib/courtsight-site/cereri.jsonl`.
 
-Migrările: [`0001_early_access.sql`](supabase/migrations/0001_early_access.sql) și
-[`0002_early_access_telefon.sql`](supabase/migrations/0002_early_access_telefon.sql) (telefonul,
-opțional). **Migrarea se rulează pe baza de pe `courtsight-prod` înainte de a publica codul care
-trimite câmpul nou**, altfel PostgREST respinge insertul și formularul dă eroare la toată lumea.
-Tabelul are RLS cu **politică doar de insert** pentru rolul anon — cheia din browser nu poate citi
-înapoi lead-urile.
+Până la 06.12.2026 cererile mergeau în Supabase-ul v1 de pe server (tabelul `early_access`), oprit la
+trecerea pe v2; site-ul nu mai depinde de nicio bază de date.
 
-Fără variabilele de mediu, acțiunea întoarce o eroare prietenoasă și trimite utilizatorul spre
-email. Site-ul e complet funcțional înainte să existe baza de date.
+A doua copie e emailul de alertă. Dacă fișierul nu merge, acțiunea așteaptă emailul și spune
+„trimis” doar dacă a plecat; dacă nu merge niciunul, omul vede eroarea cu adresa de email, iar
+câmpurile completate rămân în formular.
 
-**Alerta pe email.** După fiecare cerere salvată, [`lib/alerta-cerere.ts`](lib/alerta-cerere.ts)
+**Alerta pe email.** După fiecare cerere, [`lib/alerta-cerere.ts`](lib/alerta-cerere.ts)
 trimite prin Resend un email cu numele, emailul, telefonul, organizația și interesul; „Reply” răspunde
 direct omului. Pleacă după răspuns (`after()`), deci nu întârzie formularul, iar o eroare la
 Resend nu pierde cererea, doar scrie în jurnalul serviciului. Variabile în `.env.local`:

@@ -10,9 +10,10 @@ import { CONTACT } from "@/lib/contact";
  * Comportamentul e cel de dinainte, neschimbat: același Server Action
  * (app/actions/early-access.ts), aceleași câmpuri și nume (nume, email,
  * telefon, organizatie, interes, capcana `website`, consimtamant), aceeași
- * validare și aceleași mesaje, aceleași stări de succes și de eroare. Fără
- * Supabase configurat, acțiunea întoarce mesajul prietenos, iar sub el apare
- * adresa de email. */
+ * validare și aceleași mesaje, aceleași stări de succes și de eroare. Când
+ * trimiterea nu reușește, sub mesaj apare adresa de email, iar câmpurile
+ * completate rămân (acțiunea le întoarce în `values`, puse ca `defaultValue`;
+ * React golește formularul după fiecare trimitere și îl reface din ele). */
 
 const INITIAL: FormState = { ok: false };
 
@@ -56,6 +57,7 @@ export function EarlyAccess() {
   }
 
   const err = state.errors ?? {};
+  const v = state.values ?? {};
 
   return (
     <form action={action} noValidate className="cta-form" aria-label="Cere acces la CourtSight">
@@ -73,6 +75,7 @@ export function EarlyAccess() {
             name="nume"
             autoComplete="name"
             required
+            defaultValue={v.nume}
             className="cf-in"
             aria-invalid={!!err.nume}
             aria-describedby={err.nume ? f("nume-e") : undefined}
@@ -88,6 +91,7 @@ export function EarlyAccess() {
             type="email"
             autoComplete="email"
             required
+            defaultValue={v.email}
             className="cf-in"
             aria-invalid={!!err.email}
             aria-describedby={err.email ? f("email-e") : undefined}
@@ -106,6 +110,7 @@ export function EarlyAccess() {
             inputMode="tel"
             autoComplete="tel"
             placeholder="07xx xxx xxx"
+            defaultValue={v.telefon}
             className="cf-in"
             aria-invalid={!!err.telefon}
             aria-describedby={err.telefon ? f("telefon-e") : undefined}
@@ -117,12 +122,26 @@ export function EarlyAccess() {
           <label htmlFor={f("org")}>
             Casă de avocatură sau organizație <small>(opțional)</small>
           </label>
-          <input id={f("org")} name="organizatie" autoComplete="organization" className="cf-in" />
+          <input
+            id={f("org")}
+            name="organizatie"
+            autoComplete="organization"
+            className="cf-in"
+            defaultValue={v.organizatie}
+          />
         </div>
 
         <div className="cf-f full">
           <label htmlFor={f("interes")}>Ce te-ar ajuta cel mai mult?</label>
-          <select id={f("interes")} name="interes" className="cf-in" defaultValue="">
+          {/* `key`: React nu schimbă valoarea implicită a unei liste după montare, deci
+              o remontăm când acțiunea întoarce altă alegere (vezi `values`). */}
+          <select
+            key={v.interes ?? ""}
+            id={f("interes")}
+            name="interes"
+            className="cf-in"
+            defaultValue={v.interes ?? ""}
+          >
             <option value="">Alege…</option>
             {INTERESE.map((i) => (
               <option key={i} value={i}>
@@ -144,6 +163,7 @@ export function EarlyAccess() {
             name="consimtamant"
             type="checkbox"
             required
+            defaultChecked={v.consimtamant === "on"}
             aria-invalid={!!err.consimtamant}
             aria-describedby={err.consimtamant ? f("consim-e") : undefined}
           />
