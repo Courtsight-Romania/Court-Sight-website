@@ -1,20 +1,18 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { z } from "zod";
 import { trimiteAlertaCerere } from "@/lib/alerta-cerere";
+import { salveazaCerere } from "@/lib/cereri";
 
 /* Server Action pentru formularul de cerere de probă (fost „acces timpuriu”).
  *
- * Scrie direct în Supabase prin REST, cu cheia publishable. Nu folosim SDK-ul:
- * pentru un singur insert ar fi 40 KB de dependință pentru un fetch.
- *
- * Tabelul are RLS cu politică doar de insert pentru rolul anon — cheia din
- * browser nu poate citi înapoi lead-urile. Vezi migrarea din README.
- *
- * Dacă variabilele de mediu lipsesc, acțiunea întoarce o eroare explicită în
- * loc să crape: site-ul e complet funcțional înainte să existe baza de date,
- * iar formularul afișează canalele directe de contact.
+ * Cererea se scrie într-un fișier pe serverul nostru (lib/cereri.ts), apoi
+ * pleacă alerta pe email (lib/alerta-cerere.ts). Avem deci două copii: fișierul
+ * și emailul. Dacă fișierul nu merge, emailul devine singura copie, așa că îl
+ * așteptăm și spunem „trimis” doar dacă a plecat. Dacă nu merge niciunul,
+ * omul primește eroarea și adresa de email, iar câmpurile completate rămân.
  */
 
 const Schema = z.object({
@@ -49,17 +47,31 @@ const Schema = z.object({
   website: z.string().optional(),
 });
 
+/* Câmpurile pe care formularul le pune la loc după o eroare. React golește
+   formularul după fiecare trimitere; fără ele, omul ar scrie totul din nou. */
+const CAMPURI = ["nume", "email", "telefon", "organizatie", "interes", "consimtamant"] as const;
+
 export type FormState = {
   ok: boolean;
   message?: string;
   errors?: Record<string, string>;
+  values?: Record<string, string>;
 };
+
+const EROARE_TRIMITERE = "Ceva n-a mers la trimitere. Încearcă din nou sau scrie-ne pe email.";
 
 export async function submitEarlyAccess(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const parsed = Schema.safeParse(Object.fromEntries(formData));
+  const brut = Object.fromEntries(formData);
+  const values: Record<string, string> = {};
+  for (const k of CAMPURI) {
+    const v = brut[k];
+    if (typeof v === "string") values[k] = v.slice(0, 200);
+  }
+
+  const parsed = Schema.safeParse(brut);
 
   if (!parsed.success) {
     const errors: Record<string, string> = {};
@@ -67,68 +79,38 @@ export async function submitEarlyAccess(
       const key = String(issue.path[0] ?? "form");
       errors[key] ??= issue.message;
     }
-    return { ok: false, errors };
+    return { ok: false, errors, values };
   }
 
   // Robotul a completat capcana: îi confirmăm fără să scriem nimic.
   if (parsed.data.website) return { ok: true };
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-
-  if (!url || !key) {
-    return {
-      ok: false,
-      message:
-        "Formularul nu e încă conectat. Scrie-ne direct pe email — răspundem la fel de repede.",
-    };
-  }
+  const cerere = {
+    nume: parsed.data.nume,
+    email: parsed.data.email,
+    telefon: parsed.data.telefon || null,
+    organizatie: parsed.data.organizatie || null,
+    interes: parsed.data.interes || null,
+  };
+  const acum = new Date().toISOString();
 
   try {
-    const res = await fetch(`${url}/rest/v1/early_access`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        nume: parsed.data.nume,
-        email: parsed.data.email,
-        telefon: parsed.data.telefon || null,
-        organizatie: parsed.data.organizatie || null,
-        interes: parsed.data.interes || null,
-        sursa: "site",
-        consimtamant_la: new Date().toISOString(),
-      }),
+    await salveazaCerere({
+      id: randomUUID(),
+      primita_la: acum,
+      consimtamant_la: acum,
+      sursa: "site",
+      ...cerere,
     });
-
-    if (!res.ok) {
-      console.error("early_access insert eșuat:", res.status, await res.text());
-      return {
-        ok: false,
-        message: "Ceva n-a mers la trimitere. Încearcă din nou sau scrie-ne pe email.",
-      };
-    }
-
-    // Emailul către noi pleacă după răspuns: omul nu așteaptă după Resend,
-    // iar o eroare acolo nu-i strică cererea, care e deja salvată.
-    const cerere = {
-      nume: parsed.data.nume,
-      email: parsed.data.email,
-      telefon: parsed.data.telefon || null,
-      organizatie: parsed.data.organizatie || null,
-      interes: parsed.data.interes || null,
-    };
-    after(() => trimiteAlertaCerere(cerere));
-
-    return { ok: true };
   } catch (error) {
-    console.error("early_access:", error);
-    return {
-      ok: false,
-      message: "Ceva n-a mers la trimitere. Încearcă din nou sau scrie-ne pe email.",
-    };
+    console.error("cerere: nu s-a putut salva în fișier:", error);
+    // Emailul e acum singura copie: îl așteptăm.
+    if (await trimiteAlertaCerere(cerere)) return { ok: true };
+    return { ok: false, message: EROARE_TRIMITERE, values };
   }
+
+  // Emailul pleacă după răspuns: omul nu așteaptă după Resend, iar o eroare
+  // acolo nu-i strică cererea, care e deja salvată.
+  after(() => trimiteAlertaCerere(cerere));
+  return { ok: true };
 }

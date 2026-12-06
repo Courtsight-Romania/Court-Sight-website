@@ -1,8 +1,10 @@
 /* Alerta internă: cine a completat formularul de pe site.
  *
- * Cererea se salvează întâi în baza de date; emailul vine abia după. Dacă
- * Resend e jos sau cheia lipsește, cererea nu se pierde, doar nu ne mai
- * anunță nimeni (și scrie asta în jurnalul serviciului).
+ * Cererea se salvează întâi în fișierul de cereri (lib/cereri.ts); emailul vine
+ * abia după și e a doua copie. Dacă Resend e jos sau cheia lipsește, cererea nu
+ * se pierde, doar nu ne mai anunță nimeni (și scrie asta în jurnalul
+ * serviciului). Dacă fișierul n-a mers, emailul e singura copie: de aceea
+ * funcția spune dacă a plecat.
  *
  * Aceeași cheie și același expeditor ca aplicația (`alerte@courtsight.ro`,
  * domeniu verificat în Resend). „Reply” răspunde direct omului care a scris.
@@ -77,11 +79,12 @@ ${rânduri
   return { subiect, text, html };
 }
 
-export async function trimiteAlertaCerere(c: CerereSite): Promise<void> {
+/* Întoarce `true` doar dacă Resend a primit emailul. */
+export async function trimiteAlertaCerere(c: CerereSite): Promise<boolean> {
   const cheie = process.env.RESEND_API_KEY?.trim();
   if (!cheie) {
-    console.warn("alerta cerere: RESEND_API_KEY lipsește, emailul nu pleacă (cererea e salvată).");
-    return;
+    console.warn("alerta cerere: RESEND_API_KEY lipsește, emailul nu pleacă.");
+    return false;
   }
 
   const catre = (process.env.ALERTA_CERERI_CATRE || CONTACT.email)
@@ -100,8 +103,11 @@ export async function trimiteAlertaCerere(c: CerereSite): Promise<void> {
     });
     if (!res.ok) {
       console.error("alerta cerere: Resend a răspuns", res.status, await res.text());
+      return false;
     }
+    return true;
   } catch (error) {
     console.error("alerta cerere:", error);
+    return false;
   }
 }
