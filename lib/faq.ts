@@ -8,7 +8,7 @@ export const FAQ = [
   },
   {
     q: "Cât de proaspete sunt informațiile?",
-    a: "Dosarele urmărite sunt verificate cu o cadență care depinde de starea lor: la câteva ore când termenul e în următoarele două zile, zilnic pentru dosarele active, mai rar pentru cele fără termen stabilit. Când portalul e indisponibil — și se întâmplă — servim ultima variantă din memorie și marcăm explicit că datele pot fi neactualizate. Preferăm să spunem asta decât să afișăm o informație veche ca și cum ar fi de acum.",
+    a: "Dosarele cu termen viitor le verificăm zilnic: portalul instanțelor se actualizează o dată pe noapte, așa că mai des nu ar aduce nimic nou. Pe cele fără termen stabilit le verificăm la două zile, iar pe cele încheiate o dată pe săptămână. Oricând poți cere o verificare pe loc, cu „Verifică acum”. Când portalul e indisponibil — și se întâmplă — servim ultima variantă din memorie și marcăm explicit că datele pot fi neactualizate. Preferăm să spunem asta decât să afișăm o informație veche ca și cum ar fi de acum.",
   },
   {
     q: "Calculați exact termenul de apel?",

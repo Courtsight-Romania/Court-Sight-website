@@ -15,7 +15,7 @@ const PASI = [
   {
     n: "02",
     t: "Urmărești",
-    p: "Un clic pe „Urmărește”. Din acel moment îl verificăm automat, mai des când se apropie termenul.",
+    p: "Un clic pe „Urmărește”. Din acel moment îl verificăm automat, în fiecare zi cât are termene.",
   },
   {
     n: "03",
