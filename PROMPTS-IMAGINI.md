@@ -157,13 +157,16 @@ optimizarea, `srcset`-ul și posterul de video, și ajungi să trimiți megaocte
 
 ---
 
-## Ce e integrat acum
+## Ce a fost integrat
+
+Din decembrie 2026 (direcția D „Sinteză”) pagina principală nu mai folosește niciuna dintre
+imaginile generate: fundalurile sunt shaderul mărcii, iar singura fotografie e cea a echipei.
 
 | Fișier | Unde apare | Stare |
 |---|---|---|
-| `img/dosare.webp` | banda dintre „Problema" și „Soluția", la 45% peste cerneală | folosit |
-| `img/guilloche.webp` | textură în colțul secțiunii „Ce nu construim", la 7% | folosit |
-| `video/ink-loop.webm` + `.mp4` | fundalul secțiunii de acces timpuriu, la 30% | folosit |
+| `img/dosare.webp` | — (era banda dintre „Problema" și „Soluția") | scos în dec. 2026, direcția D |
+| `img/guilloche.webp` | — (era textura din „Ce nu construim") | scos în dec. 2026, direcția D |
+| `video/ink-loop.webm` + `.mp4` | — (era fundalul secțiunii de acces timpuriu) | scos în dec. 2026, direcția D |
 | `img/hero-network.webp` | — | **de regenerat**, vezi secțiunea 1 |
 
 Originalele stau în `assets-source/`, exclus din git. Le păstrez ca să pot reface conversiile

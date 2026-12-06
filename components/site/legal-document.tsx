@@ -110,7 +110,7 @@ export function LegalDocument({ doc }: { doc: LegalDoc }) {
   return (
     <>
       <Nav />
-      <main className="flex-1 bg-paper">
+      <main className="flex-1 bg-paper" data-nav="light">
         <Container className="max-w-3xl py-16 sm:py-24">
           <article lang={doc.lang}>
             <div className="flex flex-wrap items-center justify-between gap-4">
