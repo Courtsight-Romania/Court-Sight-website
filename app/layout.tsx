@@ -1,25 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Newsreader } from "next/font/google";
+import { Newsreader } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { CONTACT, SITE_URL } from "@/lib/contact";
 import { FAQ } from "@/lib/faq";
 import "./globals.css";
 
+/* Newsreader: marca (CourtSight) și titlurile paginilor legale. Cu axa de
+   mărime optică, ca în design: la 17px în bară și la sute de pixeli în
+   semnătura din subsol, literele se desenează pentru mărimea lor.
+   `latin-ext` NU e opțional: fără el, „ș”, „ț” și „ă” cad pe fontul de
+   rezervă al sistemului.
+   Fără preîncărcare: cu axa optică fișierele sunt mari (~130 KB latin,
+   ~85 KB latin-ext), iar pe pagina principală Newsreader scrie doar
+   „CourtSight”, deci browserul descarcă numai fișierul latin. Paginile legale
+   îl cer și pe al doilea, pentru diacriticele din titluri. */
 const newsreader = Newsreader({
   subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
+  preload: false,
   variable: "--font-newsreader",
   display: "swap",
 });
 
-/* Archivo pentru text, sub serifa de titlu.
-   `latin-ext` NU e opțional: fără el, „ș”, „ț” și „ă” cad pe fontul de rezervă
-   al sistemului, iar într-un text românesc se vede imediat că trei litere sunt
-   din altă familie. */
-const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+/* Geist și Geist Mono vin din pachetul `geist` (aceleași fonturi ca în
+   designul D, fișierele variabile complete, cu diacriticele românești). */
 
 const TITLE = "CourtSight — urmărirea dosarelor și termenelor din instanțele României";
 const DESCRIPTION =
@@ -53,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#033825",
+  themeColor: "#03120e",
   colorScheme: "dark light",
 };
 
@@ -100,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ro"
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${archivo.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}

@@ -1,72 +1,68 @@
-import { Container, Section, SectionHeader } from "@/components/site/ui/primitives";
-import { ShaderFundal } from "@/components/site/shader-fundal";
-import { VarianteVii } from "@/components/site/variante-vii";
+import type { CSSProperties } from "react";
+import { Ic } from "@/components/site/sd-icons";
+import { Split } from "@/components/site/split";
 
-/* Trei fapte structurale, nu trei procente inventate. Ordinea urmează
-   durerea avocatului (vezi Personas din wiki): întâi urmărirea dosarelor pe
-   care le are deja, apoi dosarele noi, apoi felul în care e scris numele.
-   Fiecare e verificabil direct în portalul instanțelor sau în documentația
-   serviciului public — nu avem nevoie de statistici de piață ca să arătăm
-   că problema e reală. */
+/* Problema, spusă o singură dată, cu un singur exemplu precis: aceeași
+   persoană scrisă în patru feluri. Scrierile sunt cele pe care căutarea le
+   acoperă cu adevărat: ș cu virgulă și ş cu sedilă (potrivirea compară fără
+   diacritice), fără diacritice și ordinea inversă a numelui (aplicația caută
+   și „Prenume Nume”). Exemplul e ilustrativ. */
 
-const FACTS = [
-  {
-    figure: "0",
-    unit: "notificări de la portal",
-    title: "Nimeni nu te anunță când se mută un termen",
-    body: "Portalul instanțelor arată un dosar când îl ceri. Nu ține o listă cu dosarele tale și nu te anunță când apare un termen nou, o amânare sau o soluție. Afli doar dacă verifici — dosar cu dosar, în fiecare zi.",
-  },
-  {
-    figure: "~250",
-    unit: "de instanțe",
-    title: "Un dosar nou poate apărea oriunde în țară",
-    body: "Căutarea după nume pe portal te pune să alegi întâi instanța. Ca să afli dacă un client a fost dat în judecată, ar trebui să repeți căutarea instanță cu instanță.",
-  },
-  {
-    figure: "Ș",
-    unitRaw: "≠ Ş",
-    title: "Același client, scris în cinci feluri",
-    body: "Diacritice corecte și vechi, cu virgulă sau cu cedilă, forme juridice scrise oricum. Pentru o căutare care compară șiruri de caractere, sunt persoane diferite.",
-  },
+const VARIANTE = [
+  { t: "Ștefănescu Maria", n: "ș cu virgulă" },
+  { t: "Ştefănescu Maria", n: "ş cu sedilă" },
+  { t: "Stefanescu Maria", n: "fără diacritice" },
+  { t: "Maria Ștefănescu", n: "ordine inversă" },
 ];
 
 export function Problem() {
   return (
-    <Section tone="ink" className="overflow-hidden">
-      {/* 35%: secțiunea are mult text și un widget în care se scrie, deci
-          fundalul trebuie să rămână fundal. */}
-      <ShaderFundal className="pointer-events-none absolute inset-0 -z-10 opacity-35" />
-
-      <Container className="relative py-20 sm:py-28">
-        <SectionHeader
-          tone="ink"
-          eyebrow="Problema"
-          title="Dosarele sunt publice. Urmărirea lor e de mână."
-          lead="Pentru un cabinet cu zeci de dosare în mai multe orașe, asta înseamnă verificări pe portal în fiecare zi, un Excel ținut la zi și riscul ca un termen mutat sau o soluție să treacă neobservate. Iar un dosar nou pe numele unui client nu-l găsești decât dacă știi unde să-l cauți."
-        />
-
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-card border border-hairline-ink bg-hairline-ink md:grid-cols-3">
-          {FACTS.map((f) => (
-            <li key={f.title} className="flex min-w-0 flex-col bg-ink-2 p-7 sm:p-8">
-              <p className="flex items-baseline gap-2">
-                <span className="font-display text-5xl leading-none font-semibold tracking-[-0.03em] text-lime">
-                  {f.figure}
-                </span>
-                <span className="text-sm text-on-ink-faint">{f.unit ?? f.unitRaw}</span>
+    <section className="problem" data-nav="light">
+      <div className="wrap problem-in">
+        <p className="idx rv">
+          <span className="mono">02</span>Problema
+        </p>
+        <Split className="h2">
+          Sute de dosare. Un singur portal.{" "}
+          <span className="dim">
+            Verificate <em className="it">de&nbsp;mână,</em> unul câte unul.
+          </span>
+        </Split>
+        <div className="problem-grid">
+          <p className="lead rv">
+            Un termen mutat peste noapte nu trimite niciun email. Iar „zero rezultate” pe portal nu
+            înseamnă zero dosare — de multe ori, numele a fost scris altfel.
+          </p>
+          <div
+            className="cmp rv"
+            data-go=""
+            style={{ "--d": 1 } as CSSProperties}
+            role="img"
+            aria-label="Exemplu ilustrativ: căutarea exactă pe portal după „Ștefănescu Maria” dă 0 rezultate; CourtSight caută toate scrierile numelui și găsește 3 dosare."
+          >
+            <div className="cmp-card portal" aria-hidden="true">
+              <p className="cmp-k mono">Portal · căutare exactă</p>
+              <p className="cmp-q">Ștefănescu Maria</p>
+              <p className="cmp-r">0 rezultate</p>
+            </div>
+            <div className="cmp-card cs" aria-hidden="true">
+              <p className="cmp-k mono">CourtSight · toate scrierile</p>
+              <ul className="variants">
+                {VARIANTE.map((v, i) => (
+                  <li key={v.t} style={{ "--i": i } as CSSProperties}>
+                    {v.t}
+                    <small>{v.n}</small>
+                  </li>
+                ))}
+              </ul>
+              <p className="cmp-r found">
+                <Ic name="check" />
+                <span>3 dosare găsite</span>
               </p>
-              <h3 className="mt-6 text-lg leading-snug">{f.title}</h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-on-ink-muted">{f.body}</p>
-            </li>
-          ))}
-        </ul>
-
-        {/* Proba, imediat după cifra „Ș ≠ Ş”. Cardul de deasupra spune că
-            portalul tratează cele două scrieri ca litere diferite; aici
-            vizitatorul verifică singur, cu numele clientului lui. */}
-        <div className="mt-8">
-          <VarianteVii />
+            </div>
+          </div>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }

@@ -1,45 +1,43 @@
-"use client";
-
-import * as Accordion from "@radix-ui/react-accordion";
+import { FaqFx } from "@/components/site/faq-fx";
+import { Split } from "@/components/site/split";
 import { FAQ } from "@/lib/faq";
-import { Container, Section, SectionHeader } from "@/components/site/ui/primitives";
 
+/* Întrebările frecvente. Textele vin din lib/faq.ts, aceeași sursă ca datele
+   structurate FAQPage din <head>: dacă ar diferi de ce vede omul, Google ar
+   trata marcajul drept înșelător. Acordeon cu o singură întrebare deschisă. */
 export function Faq() {
   return (
-    <Section id="intrebari" tone="paper-2" className="border-t border-hairline">
-      <Container className="py-20 sm:py-28">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
-          <SectionHeader
-            eyebrow="Întrebări frecvente"
-            title="Ce ne întreabă avocații prima dată."
-            lead="Majoritatea întrebărilor sunt despre limite: de unde vin datele, cât sunt de proaspete și ce nu putem promite."
-          />
-
-          <Accordion.Root type="single" collapsible className="border-t border-hairline">
-            {FAQ.map((item) => (
-              <Accordion.Item key={item.q} value={item.q} className="border-b border-hairline">
-                <Accordion.Header>
-                  <Accordion.Trigger className="group flex w-full items-start justify-between gap-6 py-5 text-left transition-colors hover:text-fg-muted">
-                    <span className="text-[1.0625rem] leading-snug font-medium">{item.q}</span>
-                    <span
-                      aria-hidden
-                      className="relative mt-1.5 size-3.5 shrink-0 text-fg-faint transition-transform duration-200 group-data-[state=open]:rotate-45"
-                    >
-                      <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-current" />
-                      <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-current" />
-                    </span>
-                  </Accordion.Trigger>
-                </Accordion.Header>
-                <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[cs-collapse_.2s_ease-out] data-[state=open]:animate-[cs-expand_.24s_ease-out]">
-                  <p className="max-w-[62ch] pr-8 pb-6 text-[0.9375rem] leading-relaxed text-fg-muted">
-                    {item.a}
-                  </p>
-                </Accordion.Content>
-              </Accordion.Item>
-            ))}
-          </Accordion.Root>
+    <section className="faq" id="intrebari" data-nav="light">
+      <div className="wrap faq-in">
+        <div className="faq-head">
+          <p className="idx rv">
+            <span className="mono">07</span>Întrebări frecvente
+          </p>
+          <Split className="h2">
+            Ce ne întreabă avocații <em className="it">prima</em> dată.
+          </Split>
+          <p className="lead rv">
+            Majoritatea întrebărilor sunt despre limite: de unde vin datele, cât sunt de proaspete și
+            ce nu putem promite.
+          </p>
         </div>
-      </Container>
-    </Section>
+        <div className="acc">
+          {FAQ.map((item, i) => (
+            <div className={i === 0 ? "q rv open" : "q rv"} key={item.q}>
+              <h3>
+                <button type="button" aria-expanded={i === 0} aria-controls={`faq-a${i}`} id={`faq-q${i}`}>
+                  {item.q}
+                  <i aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="a" id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`}>
+                <p>{item.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <FaqFx />
+    </section>
   );
 }

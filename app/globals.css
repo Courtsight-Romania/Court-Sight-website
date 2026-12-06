@@ -1,48 +1,50 @@
 @import "tailwindcss";
 
+/* Direcția D „Sinteză” (pagina principală, bara de sus și subsolul de pe
+   toate paginile). Stă într-un fișier separat, sub clasa .sd, ca să nu atingă
+   paginile legale; culorile lui sunt pseudonime pentru tokenii de mai jos. */
+@import "./site-d.css";
+
 /* ---------------------------------------------------------------------------
-   CourtSight — sistem de design „Verde și hârtie"
+   CourtSight — sistem de design „Verde și hârtie”, în varianta D „Sinteză”
 
-   Registru: raport de instanță tipărit. Verde de brand, hârtie, hairline 1px.
+   Verdele de brand (#033825), lime-ul (#d8f2aa) și hârtia sunt aceleași ca în
+   aplicație și în emailuri. Neutrele de text și liniile trag spre verde, ca în
+   direcția D. Dacă se schimbă un ton de brand, se schimbă în toate trei,
+   altfel trecerea de pe site în aplicație arată ca doi furnizori diferiți.
 
-   Valorile sunt IDENTICE cu cele din aplicație (`public/style.css` din
-   Court-Sight-dashboard) și din emailuri (`src/notify/sablon.ts`). Site-ul,
-   dashboard-ul și mailurile sunt același produs; dacă se schimbă un ton, se
-   schimbă în toate trei, altfel trecerea de pe site în aplicație arată ca doi
-   furnizori diferiți.
+   Pe suprafețele închise (verde sau „night” sub shader) accentul e lime cu
+   text verde închis. Regula rămâne: o singură acțiune accentuată pe ecran.
 
-   Suprafața închisă E verdele de brand (#033825), nu un neutru: navbar, hero,
-   footer și secțiunile întunecate poartă direct culoarea principală. Pe ea,
-   accentul nu mai poate fi verde — ar dispărea în fundal — deci acțiunea
-   accentuată e `lime` (#d8f2aa) cu text verde închis, aceeași pastilă din
-   materialele de promovare. Regula rămâne: o singură acțiune accentuată pe
-   ecran.
-
-   Verdele închis rămâne accentul pentru secțiunile de hârtie (borduri, puncte,
-   eyebrow-uri), unde dă 13:1 pe alb.
+   Acesta e singurul loc unde se definesc culorile: site-d.css le folosește
+   prin var(--color-*).
 --------------------------------------------------------------------------- */
 
 @theme {
-  /* Suprafețe. Rampa închisă urcă în verde, nu în gri: „ink-2" e cardul pe
-     secțiune închisă, „ink-3" treapta următoare. */
+  /* Suprafețe. Rampa închisă urcă în verde, nu în gri: „ink-2” e cardul pe
+     secțiune închisă, „ink-3” treapta următoare. „night” e verdele aproape
+     negru de sub shader (erou, securitate, finalul paginii). */
   --color-ink: #033825;
   --color-ink-2: #05452d;
   --color-ink-3: #0a5237;
+  --color-night: #03120e;
+  --color-night-2: #061a14;
   --color-paper: #ffffff;
   --color-paper-2: #f7f8f6;
+  /* Suprafața controalelor din machetele de produs (pastile, segmentate). */
+  --color-paper-3: #eff2ee;
 
-  /* Text pe hârtie */
-  --color-fg: #0e100e;
-  --color-fg-muted: #3c413c;
-  /* Tonurile „faint" sunt folosite pe eyebrow-uri de 11px și pe note mici,
-     deci trebuie să treacă AA la text normal, nu doar la text mare. Măsurat:
-     5.2:1 pe hârtie. */
-  --color-fg-faint: #6b716b;
+  /* Text pe hârtie. Neutrele trag spre verde, ca în direcția D.
+     „faint” e folosit pe eyebrow-uri și pe note mici, deci trebuie să treacă AA
+     la text normal: #637470 dă 4.9:1 pe alb și 4.6:1 pe paper-2. (Tonul din
+     design, #6B7C75, dădea 4.4:1 și pica.) „ghost” e doar pentru machetele
+     decorative de produs, ascunse de cititoarele de ecran. */
+  --color-fg: #0d211a;
+  --color-fg-muted: #3d5149;
+  --color-fg-faint: #637470;
+  --color-fg-ghost: #97a59f;
 
-  /* Text pe verde închis. „faint" e mai deschis decât corespondentul de pe
-     hârtie fiindcă fundalul verde e mai luminos decât negrul de dinainte:
-     măsurat pe #033825 dă 5.1:1, adică trece AA la text normal. Cu vechiul
-     #8d968d ar fi picat la 4.3:1. */
+  /* Text pe verde închis. Măsurat pe #033825: „faint” dă 5.1:1. */
   --color-on-ink: #f4f6f3;
   --color-on-ink-muted: #b4bcb4;
   --color-on-ink-faint: #9aa39a;
@@ -55,18 +57,23 @@
   --color-lime-viu: #e6f8c8;
   --color-bruma: #c8dedd;
   --color-signal: #0a5237;
-  --color-danger: #8f2b2b;
+  --color-danger: #b4232f;
+  --color-danger-bg: #fbebec;
+  --color-amber: #8a6100;
 
-  /* Linii */
-  --color-hairline: #e3e6e2;
-  --color-hairline-strong: #cfd4ce;
+  /* Linii: verdele de brand pe transparență, nu gri. */
+  --color-hairline: rgba(3, 56, 37, 0.11);
+  --color-hairline-strong: rgba(3, 56, 37, 0.18);
   --color-hairline-ink: #0d4a31;
   --color-hairline-ink-strong: #17603f;
 
-  /* Tipografie */
+  /* Tipografie. Geist pentru text și interfață, Newsreader pentru marcă și
+     titlurile paginilor legale, Geist Mono pentru numere de dosar. Serifa de
+     afiș a paginii principale (Instrument Serif) se încarcă doar acolo:
+     vezi components/site/fonturi.ts și .sd-page din site-d.css. */
   --font-display: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --radius-card: 0.75rem;
 
@@ -79,6 +86,7 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -89,14 +97,15 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Lime, nu verde: selecția trebuie să se vadă și pe secțiunile de cerneală,
-     iar verdele închis dispare acolo. Pe hârtie dă o spălare verde palidă. */
+  /* Lime, nu verde: selecția trebuie să se vadă și pe secțiunile închise,
+     iar verdele dispare acolo. Pe hârtie dă o spălare verde palidă. */
   ::selection {
     background-color: color-mix(in oklch, var(--color-lime) 55%, transparent);
     color: inherit;
   }
 
-  /* Titlurile poartă tot caracterul editorial */
+  /* Titlurile paginilor legale poartă caracterul editorial. Pagina
+     principală le resetează sub .sd (site-d.css). */
   h1,
   h2,
   h3 {
@@ -107,39 +116,22 @@
     text-wrap: balance;
   }
 
-  /* Ancorele de secțiune nu trebuie să treacă pe sub nav-ul sticky */
+  /* Ancorele de secțiune nu trebuie să treacă pe sub bara fixă */
   :where(section[id], div[id]) {
     scroll-margin-top: 5.5rem;
   }
 
-  /* Inelul de focus urmează aceeași regulă ca accentul: verde pe hârtie, lime
-     pe cerneală. Fără a doua regulă, cine navighează din tastatură pe
-     secțiunile întunecate nu vede deloc unde se află. `.tone-ink` e pus de
-     `Section`/`Band` (components/site/ui/primitives.tsx). */
+  /* Inelul de focus: verde pe hârtie. Pe suprafețele închise ale paginii
+     principale, site-d.css îl face verde deschis. */
   :focus-visible {
     outline: 2px solid var(--color-verde);
     outline-offset: 2px;
     border-radius: 2px;
   }
-
-  .tone-ink :focus-visible {
-    outline-color: var(--color-lime);
-  }
 }
 
 @layer utilities {
-  /* Grain: împiedică suprafețele mari de cerneală să pară plate.
-     SVG inline — zero request, zero fișier. */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Eyebrow — eticheta mică, spațiată, de deasupra fiecărui titlu de secțiune */
+  /* Eyebrow — eticheta mică, spațiată, din paginile legale */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
@@ -153,74 +145,6 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
-  }
-}
-
-/* Keyframes folosite de demo-ul din hero și de banda de instanțe. Prefixate
-   `cs-` ca să nu se ciocnească cu utilitarele Tailwind. */
-
-@keyframes cs-caret {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  50.01%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes cs-rise {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes cs-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Accordion-ul Radix expune înălțimea conținutului ca variabilă CSS, deci
-   putem anima deschiderea fără JavaScript. */
-@keyframes cs-expand {
-  from {
-    height: 0;
-    opacity: 0;
-  }
-  to {
-    height: var(--radix-accordion-content-height);
-    opacity: 1;
-  }
-}
-
-@keyframes cs-collapse {
-  from {
-    height: var(--radix-accordion-content-height);
-    opacity: 1;
-  }
-  to {
-    height: 0;
-    opacity: 0;
-  }
-}
-
-@keyframes cs-pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
   }
 }
 

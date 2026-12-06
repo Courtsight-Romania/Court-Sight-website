@@ -36,7 +36,7 @@ export default function BrandPage() {
     <main className="mx-auto w-full max-w-5xl px-6 py-16 pb-32">
       <h1 className="text-4xl">Identitate CourtSight</h1>
       <p className="mt-5 max-w-2xl leading-relaxed text-fg-muted">
-        O carte deschisă cu o lupă coborâtă în cotor. Cartea e dosarul, lupa e „Sight". Marca e
+        O carte deschisă cu o lupă coborâtă în cotor. Cartea e dosarul, lupa e „Sight&quot;. Marca e
         monocromă: un singur tuș, ca să se comporte la fel pe hârtie, pe ecran și ștanțată.
       </p>
 
